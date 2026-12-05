@@ -1,0 +1,273 @@
+{
+  "hd12.jpg": {
+    "store_name": "NHÀ THUỐC PHARMACITY",
+    "invoice_date": "2026-10-19",
+    "total": 110000,
+    "items": [
+      {
+        "name": "PMC PROBIOTICS + ZINC",
+        "quantity": 1,
+        "unit_price": 150000,
+        "amount": 110000
+      }
+    ]
+  },
+  "hd13.jpg": {
+    "store_name": null,
+    "invoice_date": "2026-04-24",
+    "total": 740000,
+    "items": [
+      {
+        "name": "Xå HYGIENE 1000ml (8 túi / thùng ) - NỘI ĐỊA - trắng",
+        "quantity": 1,
+        "unit_price": 665000,
+        "amount": 665000
+      },
+      {
+        "name": "Gi ấy úp chén",
+        "quantity": 10,
+        "unit_price": 7500,
+        "amount": 75000
+      }
+    ]
+  },
+  "hd14.jpg": {
+    "store_name": null,
+    "invoice_date": "2026-10-22",
+    "total": 934000,
+    "items": [
+      {
+        "name": "SMOOTH (BẬT NẮP) - (thùng)",
+        "quantity": 2,
+        "unit_price": 260000,
+        "amount": 520000
+      },
+      {
+        "name": "RIVER TRẮNG",
+        "quantity": 1,
+        "unit_price": 165000,
+        "amount": 165000
+      },
+      {
+        "name": "RIVER MUỐI",
+        "quantity": 1,
+        "unit_price": 159000,
+        "amount": 159000
+      },
+      {
+        "name": "AQUA 24",
+        "quantity": 1,
+        "unit_price": 90000,
+        "amount": 90000
+      }
+    ]
+  },
+  "hd15.jpg": {
+    "store_name": null,
+    "invoice_date": "2026-07-03",
+    "total": 1495000,
+    "items": [
+      {
+        "name": "Bột giặt 2,7kg (4 gói / thùng)( xanh)",
+        "quantity": 1,
+        "unit_price": 430000,
+        "amount": 430000
+      },
+      {
+        "name": "Gi ấy H.Long KIDS ( 6 cuộn/ lốc , 12 lốc / bành) - KHÔNG LÕI",
+        "quantity": 1,
+        "unit_price": 400000,
+        "amount": 400000
+      },
+      {
+        "name": "Xả HYGIENE 1000ml ( 8 túi / thùng ) - NỘI ĐỊA - trắng",
+        "quantity": 1,
+        "unit_price": 665000,
+        "amount": 665000
+      }
+    ]
+  },
+  "hd16.jpg": {
+    "store_name": "CAFE CÂY BÚT CHÌ",
+    "invoice_date": "2026-10-07",
+    "total": 35000,
+    "items": [
+      {
+        "name": "一 NƯỚC ÉP ỔI (M) 一",
+        "quantity": 1,
+        "unit_price": 35000,
+        "amount": 35000
+      }
+    ]
+  },
+  "hd17.jpg": {
+    "store_name": null,
+    "invoice_date": "2026-10-09",
+    "total": 800000,
+    "items": [
+      {
+        "name": "TIGER LÙN",
+        "quantity": 1,
+        "unit_price": 280000,
+        "amount": 280000
+      },
+      {
+        "name": "HUDA LÙN",
+        "quantity": 2,
+        "unit_price": 260000,
+        "amount": 520000
+      }
+    ]
+  },
+  "hd18.jpg": {
+    "store_name": "NT HUY HOANG",
+    "invoice_date": "2026-10-30",
+    "total": 339000,
+    "items": [
+      {
+        "name": "KHẨU TRANG 4 LỚP (Hộp)",
+        "quantity": 3,
+        "unit_price": 26000,
+        "amount": 78000
+      },
+      {
+        "name": "URGOSYVAL  <(Cuộn)",
+        "quantity": 1,
+        "unit_price": 18000,
+        "amount": 18000
+      },
+      {
+        "name": "OMEGA 3 FISH OIL(H/100v)",
+        "quantity": 1,
+        "unit_price": 225000,
+        "amount": 225000
+      },
+      {
+        "name": "GỘI SUPERNOVA(Gói)",
+        "quantity": 1,
+        "unit_price": 18000,
+        "amount": 18000
+      }
+    ]
+  },
+  "hd19.jpg": {
+    "store_name": "Thòi Trang Thiều Hoa",
+    "invoice_date": "2026-10-17",
+    "total": 299000,
+    "items": [
+      {
+        "name": "Đồ bộ DB1A1103 - XÁM - M",
+        "quantity": 1,
+        "unit_price": 390000,
+        "amount": 299000
+      }
+    ]
+  },
+  "hd21.jpg": {
+    "store_name": null,
+    "invoice_date": "2026-05-05",
+    "total": 440000,
+    "items": [
+      {
+        "name": "Nước rửa chén can bưởi (4 can/ thùng)",
+        "quantity": 1,
+        "unit_price": 440000,
+        "amount": 440000
+      }
+    ]
+  },
+  "hd23.jpg": {
+    "store_name": null,
+    "invoice_date": "2026-06-09",
+    "total": 790000,
+    "items": [
+      {
+        "name": "Giặt Hiclass túi 500ml ( 3 túi/ lốc , 8 lốc / thùng)",
+        "quantity": 1,
+        "unit_price": 565000,
+        "amount": 565000
+      },
+      {
+        "name": "Gội Clear (1 chai nữ bạc hà, 1 chai men)",
+        "quantity": 2,
+        "unit_price": 75000,
+        "amount": 150000
+      },
+      {
+        "name": "Gội Dove",
+        "quantity": 1,
+        "unit_price": 75000,
+        "amount": 75000
+      }
+    ]
+  },
+  "hd25.jpg": {
+    "store_name": "CTY TNHH MAI HỘI AN",
+    "invoice_date": "2026-07-29",
+    "total": 2620000,
+    "items": [
+      {
+        "name": "Bia laru smooth",
+        "quantity": 10,
+        "unit_price": 262000,
+        "amount": 2620000
+      },
+      {
+        "name": "Cam ép lon",
+        "quantity": 2,
+        "unit_price": 0,
+        "amount": 0
+      }
+    ]
+  },
+  "hd26.jpg": {
+    "store_name": null,
+    "invoice_date": "2026-10-02",
+    "total": 458000,
+    "items": [
+      {
+        "name": "Bột giặt 2,7kg ( 4 gói / thùng)( tím)",
+        "quantity": 1,
+        "unit_price": 118000,
+        "amount": 118000
+      },
+      {
+        "name": "Gội Clear ( 1 men)",
+        "quantity": 1,
+        "unit_price": 75000,
+        "amount": 75000
+      },
+      {
+        "name": "Gội Dove",
+        "quantity": 1,
+        "unit_price": 75000,
+        "amount": 75000
+      },
+      {
+        "name": "Xå HYGIENE dây (12 gói / dây ) - NỘI ĐỊA - (xanh)",
+        "quantity": 10,
+        "unit_price": 19000,
+        "amount": 190000
+      }
+    ]
+  },
+  "hd8.jpg": {
+    "store_name": "NHÀ SÁCH CÂY BÚT CHÌ",
+    "invoice_date": "2026-10-26",
+    "total": 22000,
+    "items": [
+      {
+        "name": "SỔ LÒ XO BÌA BỒI TRANG 9776 - GALLERY A7 200 (QUYỂN)",
+        "quantity": 1,
+        "unit_price": 8000,
+        "amount": 8000
+      },
+      {
+        "name": "BÚT GEL - AG104 - ĐỎ (CÂY)",
+        "quantity": 1,
+        "unit_price": 14000,
+        "amount": 14000
+      }
+    ]
+  }
+}

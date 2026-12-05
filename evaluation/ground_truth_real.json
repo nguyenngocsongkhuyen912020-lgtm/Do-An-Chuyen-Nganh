@@ -1,0 +1,85 @@
+{
+  "hd2.png": {
+    "store_name": "NHÀ SÁCH CÂY BÚT CHÌ",
+    "invoice_date": "2026-09-21",
+    "total": 18000,
+    "items": [
+      {
+        "name": "RUỘT BÚT GEL - CG97-XANH- (Cái)",
+        "quantity": 1,
+        "unit_price": 4000,
+        "amount": 4000
+      },
+      {
+        "name": "BÚT GEL - AG104 - XANH-(CÂY)",
+        "quantity": 1,
+        "unit_price": 14000,
+        "amount": 14000
+      }
+    ]
+  },
+  "hd4.jpg": {
+    "store_name": "NHÀ SÁCH CÂY BÚT CHÌ",
+    "invoice_date": "2026-09-18",
+    "total": 18000,
+    "items": [
+      {
+        "name": "SỔ GHI CHÚ CẦM TAY MINI (DH692-1) - (cuốn)",
+        "quantity": 1,
+        "unit_price": 10000,
+        "amount": 10000
+      },
+      {
+        "name": "SỔ LÒ XO BÌA BỒI GALLERY A7 200 TRANG 9776 - (QUYỂN)",
+        "quantity": 1,
+        "unit_price": 8000,
+        "amount": 8000
+      }
+    ]
+  },
+  "hd5.jpg": {
+    "store_name": "CAFÉ CÂY BÚT CHÌ",
+    "invoice_date": "2026-10-07",
+    "total": 35000,
+    "items": [
+      {
+        "name": "Trà Ổi(M)",
+        "quantity": 1,
+        "unit_price": 35000,
+        "amount": 35000
+      }
+    ]
+  },
+  "hd6.jpg": {
+    "store_name": "BÚN ĐẬU PHẤT LỘC 4",
+    "invoice_date": "2026-10-26",
+    "total": 60000,
+    "items": [
+      {
+        "name": "BÚN ĐẬU THẬP CẨM",
+        "quantity": 2,
+        "unit_price": 30000,
+        "amount": 60000
+      }
+    ]
+  },
+  "hd7.jpg": {
+    "store_name": "THƯƠNG HIỆU MỸ PHẨM DR.LACIR",
+    "invoice_date": "2026-09-24",
+    "total": 665000,
+    "items": [
+      {
+        "name": "Serum Mụn Derma Focus Serum",
+        "quantity": 1,
+        "unit_price": 285000,
+        "amount": 285000
+      },
+      {
+        "name": "Toner Bạch Quả Bạc Hà Micro Mint Crystal Dr Lacir",
+        "quantity": 1,
+        "unit_price": 380000,
+        "amount": 380000
+      }
+    ]
+  }
+}

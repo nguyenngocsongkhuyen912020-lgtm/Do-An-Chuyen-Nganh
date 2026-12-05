@@ -1,0 +1,36 @@
+{
+  "mau1_sieu_thi.png": {
+    "store_name": "SIÊU THỊ MINI HẢI CHÂU", "invoice_date": "2026-10-05", "total": 116500,
+    "items": [
+      {"name": "Sữa tươi Vinamilk 1L", "quantity": 2, "unit_price": 32000, "amount": 64000},
+      {"name": "Mì Hảo Hảo tôm chua cay", "quantity": 5, "unit_price": 4500, "amount": 22500},
+      {"name": "Nước suối Aquafina 500ml", "quantity": 3, "unit_price": 6000, "amount": 18000},
+      {"name": "Bánh Oreo", "quantity": 1, "unit_price": 12000, "amount": 12000}
+    ]
+  },
+  "mau2_tien_loi.png": {
+    "store_name": "CỬA HÀNG TIỆN LỢI 24H", "invoice_date": "2026-09-12", "total": 103000,
+    "items": [
+      {"name": "Bánh mì thịt nướng", "quantity": 2, "unit_price": 25000, "amount": 50000},
+      {"name": "Cà phê sữa đá", "quantity": 1, "unit_price": 29000, "amount": 29000},
+      {"name": "Nước cam ép Twister", "quantity": 2, "unit_price": 12000, "amount": 24000}
+    ]
+  },
+  "mau3_ca_phe.png": {
+    "store_name": "QUÁN CÀ PHÊ GÓC PHỐ", "invoice_date": "2026-10-05", "total": 183600,
+    "items": [
+      {"name": "Trà đào cam sả", "quantity": 2, "unit_price": 45000, "amount": 90000},
+      {"name": "Bạc xỉu", "quantity": 1, "unit_price": 35000, "amount": 35000},
+      {"name": "Bánh tiramisu", "quantity": 1, "unit_price": 45000, "amount": 45000}
+    ]
+  },
+  "mau4_tap_hoa.png": {
+    "store_name": "TẠP HÓA BA LÊ", "invoice_date": "2026-09-28", "total": 348000,
+    "items": [
+      {"name": "Gạo ST25 (kg)", "quantity": 5, "unit_price": 28000, "amount": 140000},
+      {"name": "Dầu ăn Simply 1L", "quantity": 1, "unit_price": 62000, "amount": 62000},
+      {"name": "Nước mắm Nam Ngư", "quantity": 2, "unit_price": 38000, "amount": 76000},
+      {"name": "Trứng gà (vỉ 10)", "quantity": 2, "unit_price": 35000, "amount": 70000}
+    ]
+  }
+}

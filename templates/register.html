@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng ký - Trích xuất hóa đơn</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: #dcebff; color: #1a2233;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    }
+    .card {
+      width: 100%; max-width: 400px; margin: 24px; padding: 32px 28px;
+      background: #fff; border: 1px solid #c9ddf7; border-radius: 18px;
+      box-shadow: 0 10px 32px rgba(47, 111, 224, .14);
+    }
+    .brand { text-align: center; margin-bottom: 24px; }
+    .logo {
+      width: 52px; height: 52px; margin: 0 auto 12px; border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #14a3a3);
+      display: flex; align-items: center; justify-content: center; color: #fff; font-size: 26px;
+    }
+    h1 { margin: 0 0 4px; font-size: 22px; }
+    .sub { margin: 0; color: #6b7a90; font-size: 14px; }
+    label { display: block; margin: 16px 0 6px; font-size: 14px; font-weight: 600; }
+    input {
+      width: 100%; padding: 11px 12px; font-size: 15px; border: 1px solid #cfd8e6;
+      border-radius: 10px; outline: none; background: #fff; color: inherit;
+    }
+    input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, .15); }
+    .hint { margin: 6px 0 0; font-size: 12.5px; color: #6b7a90; }
+    button {
+      width: 100%; margin-top: 22px; padding: 12px; font-size: 15px; font-weight: 600;
+      color: #fff; background: #2563eb; border: 0; border-radius: 10px; cursor: pointer;
+    }
+    button:hover { background: #1d4fd8; }
+    .error {
+      margin-top: 16px; padding: 10px 12px; font-size: 14px; color: #b42318;
+      background: #fef3f2; border: 1px solid #fecdca; border-radius: 10px;
+    }
+    .switch { margin: 20px 0 0; text-align: center; font-size: 14px; color: #6b7a90; }
+    .switch a { color: #2563eb; font-weight: 600; text-decoration: none; }
+    .switch a:hover { text-decoration: underline; }
+
+    /* ---- Nền dễ thương (chỉ trang trí, không ảnh hưởng bố cục) ---- */
+    .scene { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .scene svg { width: 100%; height: 100%; display: block; }
+    .card { position: relative; z-index: 1; margin-top: 76px; }
+    .cat { position: absolute; left: 50%; top: -62px; width: 120px; height: 66px; transform: translateX(-50%); pointer-events: none; }
+    .wordmark {
+      margin: 0 0 8px; font-size: 32px; font-weight: 800; letter-spacing: .02em;
+      background: linear-gradient(90deg, #2563eb, #0ea5a4);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent; -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body>
+  <div class="scene" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice"><rect width="1440" height="900" fill="#DCEBFF"/><circle cx="1290" cy="110" r="52" fill="#FFE9A8"/><g fill="#FFFFFF"><ellipse cx="230" cy="130" rx="80" ry="30"/><ellipse cx="270" cy="108" rx="52" ry="34"/><ellipse cx="185" cy="118" rx="42" ry="24"/><ellipse cx="1130" cy="200" rx="70" ry="26"/><ellipse cx="1165" cy="182" rx="44" ry="28"/><ellipse cx="760" cy="60" rx="60" ry="20"/><ellipse cx="790" cy="46" rx="34" ry="20"/></g><path d="M0 760 Q220 680 440 750 T880 745 T1440 720 V900 H0 Z" fill="#C9EBD9"/><path d="M0 830 Q300 770 600 825 T1440 805 V900 H0 Z" fill="#B7DDF0"/><line x1="175" y1="470" x2="190" y2="620" stroke="#B8A9D9" stroke-width="3"/><ellipse cx="170" cy="400" rx="46" ry="56" fill="#FFB8CF"/><path d="M162 454 l8 14 l8 -14z" fill="#FFB8CF"/><ellipse cx="154" cy="382" rx="8" ry="16" fill="#FFFFFF" opacity="0.6"/><g transform="rotate(8 200 660)"><path d="M160 600 H240 V690 L232 698 L224 690 L216 698 L208 690 L200 698 L192 690 L184 698 L176 690 L168 698 L160 690 Z" fill="#FFFFFF" stroke="#B8A9D9" stroke-width="2.5"/><rect x="172" y="614" width="56" height="7" rx="3" fill="#D9D0F0"/><rect x="172" y="632" width="40" height="7" rx="3" fill="#D9D0F0"/><rect x="172" y="650" width="56" height="7" rx="3" fill="#D9D0F0"/><rect x="172" y="668" width="30" height="7" rx="3" fill="#D9D0F0"/></g><line x1="330" y1="560" x2="340" y2="680" stroke="#B8A9D9" stroke-width="3"/><ellipse cx="322" cy="510" rx="34" ry="42" fill="#FFD76A"/><path d="M316 550 l6 10 l6 -10z" fill="#FFD76A"/><ellipse cx="310" cy="496" rx="6" ry="12" fill="#FFFFFF" opacity="0.6"/><g fill="none" stroke="#6C8CF0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M1090 400 v-34 h34"/><path d="M1260 366 h34 v34"/><path d="M1090 580 v34 h34"/><path d="M1294 580 v34 h-34"/></g><rect x="1118" y="406" width="148" height="170" rx="10" fill="#FFFFFF" stroke="#B8A9D9" stroke-width="2.5"/><rect x="1136" y="426" width="100" height="9" rx="4" fill="#D9D0F0"/><rect x="1136" y="446" width="70" height="9" rx="4" fill="#D9D0F0"/><circle cx="1160" cy="510" r="5" fill="#5B4B5E"/><circle cx="1224" cy="510" r="5" fill="#5B4B5E"/><path d="M1172 526 Q1192 544 1212 526" fill="none" stroke="#5B4B5E" stroke-width="3.5" stroke-linecap="round"/><line x1="1100" y1="488" x2="1284" y2="488" stroke="#FF8FB0" stroke-width="5" stroke-linecap="round"/><path d="M60 760 c-12 -16 -34 -3 -22 12 l22 18 22 -18 c12 -15 -10 -28 -22 -12z" fill="#FF9DB8"/><path d="M110 140 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FFD76A"/><path d="M420 90 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FFFFFF"/><path d="M1010 70 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FFFFFF"/><path d="M1380 330 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FFFFFF"/><path d="M60 520 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FFD76A"/><path d="M1340 560 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FFD76A"/><path d="M300 380 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FFFFFF"/><circle cx="90" cy="640" r="5" fill="#FFFFFF"/><circle cx="380" cy="840" r="5" fill="#FFFFFF"/><circle cx="1050" cy="820" r="5" fill="#FFFFFF"/><circle cx="1400" cy="700" r="5" fill="#FFFFFF"/><circle cx="650" cy="860" r="5" fill="#FFFFFF"/></svg></div>
+  <main class="card">
+    <svg class="cat" viewBox="0 0 120 66" aria-hidden="true"><polygon points="28,34 32,4 54,20" fill="#FFD3A0"/><polygon points="92,34 88,4 66,20" fill="#FFD3A0"/><polygon points="35,28 37,12 48,21" fill="#FFB3C7"/><polygon points="85,28 83,12 72,21" fill="#FFB3C7"/><ellipse cx="60" cy="44" rx="40" ry="22" fill="#FFD3A0"/><ellipse cx="46" cy="40" rx="3.5" ry="4.5" fill="#5B4B5E"/><ellipse cx="74" cy="40" rx="3.5" ry="4.5" fill="#5B4B5E"/><ellipse cx="60" cy="47" rx="4" ry="3" fill="#FF8FB0"/><path d="M54 52 Q57 57 60 52 Q63 57 66 52" fill="none" stroke="#5B4B5E" stroke-width="2" stroke-linecap="round"/><ellipse cx="38" cy="49" rx="6" ry="4" fill="#FFB3C7"/><ellipse cx="82" cy="49" rx="6" ry="4" fill="#FFB3C7"/><line x1="28" y1="44" x2="14" y2="40" stroke="#B89A78" stroke-width="1.5" stroke-linecap="round"/><line x1="28" y1="50" x2="14" y2="52" stroke="#B89A78" stroke-width="1.5" stroke-linecap="round"/><line x1="92" y1="44" x2="106" y2="40" stroke="#B89A78" stroke-width="1.5" stroke-linecap="round"/><line x1="92" y1="50" x2="106" y2="52" stroke="#B89A78" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="36" cy="62" rx="13" ry="6" fill="#FFD3A0" stroke="#F0B987" stroke-width="1.5"/><ellipse cx="84" cy="62" rx="13" ry="6" fill="#FFD3A0" stroke="#F0B987" stroke-width="1.5"/></svg>
+    <div class="brand">
+      <div class="wordmark">BillMeow</div>
+      <h1>Đăng ký tài khoản</h1>
+      <p class="sub">Quản lý hóa đơn cùng Meow</p>
+    </div>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <form method="post" action="/register" autocomplete="on">
+      <label for="username">Tên đăng nhập</label>
+      <input id="username" name="username" type="text" value="{{ username }}" autocomplete="username" required autofocus>
+      <p class="hint">3-30 ký tự: chữ không dấu, số, dấu gạch dưới hoặc dấu chấm.</p>
+      <label for="password">Mật khẩu</label>
+      <input id="password" name="password" type="password" autocomplete="new-password" minlength="6" required>
+      <p class="hint">Ít nhất 6 ký tự.</p>
+      <label for="confirm">Nhập lại mật khẩu</label>
+      <input id="confirm" name="confirm" type="password" autocomplete="new-password" minlength="6" required>
+      <button type="submit">Đăng ký</button>
+    </form>
+    <p class="switch">Đã có tài khoản? <a href="/login">Đăng nhập</a></p>
+  </main>
+</body>
+</html>

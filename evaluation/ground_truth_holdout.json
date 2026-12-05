@@ -1,0 +1,61 @@
+{
+  "hd9.jpg": {
+    "store_name": null,
+    "invoice_date": "2026-03-27",
+    "total": 553000,
+    "items": [
+      {"name": "Xả HYGIENE dây (12 gói/ dây) - NỘI ĐỊA - trắng", "quantity": 10, "unit_price": 19000, "amount": 190000},
+      {"name": "Dầu gội Sunsilk - vàng", "quantity": 2, "unit_price": 71000, "amount": 142000},
+      {"name": "Gội Dove - tím", "quantity": 1, "unit_price": 71000, "amount": 71000},
+      {"name": "Gội Clear (1 chai nữ bạc hà, 1 chai men)", "quantity": 2, "unit_price": 75000, "amount": 150000}
+    ]
+  },
+  "hd10.jpg": {
+    "store_name": null,
+    "invoice_date": "2026-08-08",
+    "total": 695000,
+    "items": [
+      {"name": "Bột giặt 2,7kg (4 gói/thùng) (xanh)", "quantity": 1, "unit_price": 470000, "amount": 470000},
+      {"name": "Gội Clear (1 men, 1 nữ)", "quantity": 2, "unit_price": 75000, "amount": 150000},
+      {"name": "Gộ Dove", "quantity": 1, "unit_price": 75000, "amount": 75000}
+    ]
+  },
+  "hd11.jpg": {
+    "store_name": null,
+    "invoice_date": "2026-10-30",
+    "total": 570000,
+    "items": [
+      {"name": "Pao 5kg (3 gói/thùng) - xanh", "quantity": 1, "unit_price": 570000, "amount": 570000}
+    ]
+  },
+  "hd20.jpg": {
+    "store_name": "THƯƠNG HIỆU MỸ PHẨM DR.LACIR",
+    "invoice_date": "2026-08-02",
+    "total": 896000,
+    "items": [
+      {"name": "Mặt nạ Lacir Glutathione Vita C Mask (1 miếng)", "quantity": 1, "unit_price": 0, "amount": 0},
+      {"name": "Toner Sữa Dịu Nhẹ Lacir Amino Acid Mild (Cốt yến mẫu mới)", "quantity": 1, "unit_price": 380000, "amount": 380000},
+      {"name": "Toner Bạch Quả Bạc HÀ Micro Mint Crystal Dr Lacir", "quantity": 1, "unit_price": 380000, "amount": 380000},
+      {"name": "Sữa rửa mặt Dịu nhẹ Lacir B5 Mild Facial Cleanser", "quantity": 1, "unit_price": 295000, "amount": 295000}
+    ]
+  },
+  "hd22.jpg": {
+    "store_name": null,
+    "invoice_date": "2026-09-16",
+    "total": 855000,
+    "items": [
+      {"name": "Xả HYGIENE 1000ml (8 túi/thùng) - NỘI ĐỊA - trắng", "quantity": 1, "unit_price": 665000, "amount": 665000},
+      {"name": "Xả HYGIENE dây (12 gói/ dây) - NỘI ĐỊA - (4hồng baby, 6trắng)", "quantity": 10, "unit_price": 19000, "amount": 190000}
+    ]
+  },
+  "hd24.jpg": {
+    "store_name": null,
+    "invoice_date": "2026-10-02",
+    "total": 726000,
+    "items": [
+      {"name": "Gi ặt Hiclass túi 500ml ( 3 túi/lốc, 8 lốc/thùng)", "quantity": 1, "unit_price": 580000, "amount":580000},
+      {"name": "Gội Clear (1 men)", "quantity": 1, "unit_price": 75000, "amount":75000},
+      {"name": "Dầu gội Sunsilk - vàng", "quantity": 1, "unit_price": 71000, "amount":71000}
+    ]
+  }
+}
