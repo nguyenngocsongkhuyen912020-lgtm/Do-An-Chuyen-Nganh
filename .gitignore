@@ -3,10 +3,10 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# Dữ liệu chạy thật: database, khóa bí mật, bản sao lưu
+
 data/*
 !data/.gitkeep
 
-# Ảnh người dùng đã quét
+
 uploads/*
 !uploads/.gitkeep
