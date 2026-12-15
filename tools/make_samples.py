@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+
 """Tạo một vài ảnh hóa đơn mẫu (tổng hợp) để demo và kiểm thử hệ thống.
 
 Chạy:  python tools/make_samples.py

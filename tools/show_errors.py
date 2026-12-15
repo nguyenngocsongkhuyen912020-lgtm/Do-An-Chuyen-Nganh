@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+
 """In đáp án và kết quả của hệ thống cạnh nhau cho vài ảnh, để thấy lỗi nằm ở đâu.
 
 Chạy trong D:\\hoadon-ocr (đã bật venv):
@@ -16,8 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-import extractor  # noqa: E402
-import ocr_engine  # noqa: E402
+import extractor
+import ocr_engine
 
 
 def fmt_item(i):

@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+
 """Trích xuất thông tin hóa đơn bán lẻ từ kết quả OCR.
 
 Quy trình:
@@ -12,15 +12,15 @@ import statistics
 import unicodedata
 from datetime import date
 
-LETTER = re.compile(r"[^\W\d_]")  # một chữ cái bất kỳ (kể cả tiếng Việt có dấu)
+LETTER = re.compile(r"[^\W\d_]")
 
-# Một số: 25.000 | 1,250,000 | 2 | 0.5
+
 NUM = r"\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?"
-# Số tiền: có dấu phân cách hàng nghìn hoặc từ 4 chữ số trở lên
+
 MONEY_RE = re.compile(r"(?<![\d.,])(\d{1,3}(?:[.,]\d{3})+|\d{4,})(?!\d)")
 
 
-# ====================================================================== Tiện ích
+
 def parse_money(token):
     """'25.000' -> 25000 ; '1,250,000' -> 1250000"""
     return int(re.sub(r"[.,]", "", token))
@@ -40,7 +40,7 @@ def fold(s):
     return "".join(ch for ch in s if unicodedata.category(ch) != "Mn")
 
 
-# "tổng"/"cộng" hay bị OCR đọc nhầm nguyên âm (o <-> e) nên cho phép cả hai
+
 T, C = r"t[oe]ng", r"c[oe]ng"
 PHONE = re.compile(r"(?<![\d.,])0\d{2,3}[\s.\-]?\d{3,4}[\s.\-]?\d{3,4}(?!\d)")
 
@@ -53,13 +53,13 @@ def _normalize(line):
     """Chuẩn hóa một dòng để dễ tách số: bỏ ký hiệu tiền tệ, dấu 'x' giữa các số, dấu chấm dẫn..."""
     s = line.replace("×", "x").replace("₫", "đ").replace("|", " ")
     s = re.sub(r"\.{2,}", " ", s)
-    s = re.sub(r"(?<=\d)\s*([.,])\s*(?=\d{3}(?!\d))", r"\1", s)   # "140 . 000" -> "140.000" (OCR chèn dấu cách)
-    s = re.sub(r"(?<=\d)\s*[xX*]\s*(?=\d)", " ", s)          # "2 x 25.000" -> "2 25.000"
-    s = re.sub(r"(?<=\d)\s?(?:đ|vnđ|vnd|d)(?=\s|$)", "", s, flags=re.I)  # "50.000đ" -> "50.000"
+    s = re.sub(r"(?<=\d)\s*([.,])\s*(?=\d{3}(?!\d))", r"\1", s)
+    s = re.sub(r"(?<=\d)\s*[xX*]\s*(?=\d)", " ", s)
+    s = re.sub(r"(?<=\d)\s?(?:đ|vnđ|vnd|d)(?=\s|$)", "", s, flags=re.I)
     return re.sub(r"\s+", " ", s).strip()
 
 
-# ====================================================================== Gom dòng
+
 def _estimate_slope(items):
     """Độ nghiêng của ảnh (dy/dx) ước lượng từ cạnh trên của các ô chữ dài. 0 nếu ảnh gần như thẳng."""
     slopes = []
@@ -141,7 +141,7 @@ def group_lines(items):
     return group_lines_y(items)[0]
 
 
-# ====================================================================== Ngày lập
+
 def _valid_date(y, m, d):
     try:
         dt = date(y, m, d)
@@ -155,13 +155,13 @@ def _valid_date(y, m, d):
 def find_date(lines):
     """Trả về ngày dạng YYYY-MM-DD hoặc None."""
     patterns = [
-        # ngày 05 tháng 10 năm 2026  (cho phép dấu chấm/gạch/khoảng trắng xen giữa, vd "ngày 02...tháng.....10.......năm...2026")
+
         (re.compile(r"ngay[\W_]*(\d{1,2})[\W_]*(?:t?hang|th)[\W_]*(\d{1,2}).*?(?<!\d)(\d{4})(?!\d)"), "dmy"),
-        # OCR đọc sai chữ "ngày" (vd "mgày") nhưng vẫn còn "05 tháng .5 năm 2026": neo vào từ "tháng" đầy đủ
+
         (re.compile(r"(?<!\d)(\d{1,2})[\W_]*t?hang[\W_]*(\d{1,2}).*?(?<!\d)(\d{4})(?!\d)"), "dmy"),
-        # 05/10/2026 , 05-10-26 , 05.10.2026
+
         (re.compile(r"(?<!\d)(\d{1,2})[/\-.](\d{1,2})[/\-.](\d{4}|\d{2})(?!\d)"), "dmy"),
-        # 2026-10-05
+
         (re.compile(r"(?<!\d)(\d{4})[/\-.](\d{1,2})[/\-.](\d{1,2})(?!\d)"), "ymd"),
     ]
     for raw in lines:
@@ -184,8 +184,8 @@ def find_date(lines):
 DATE_ANY = re.compile(r"(?<!\d)\d{1,2}[/\-.]\d{1,2}[/\-.]\d{2,4}(?!\d)|(?<!\d)\d{4}[/\-.]\d{1,2}[/\-.]\d{1,2}(?!\d)")
 
 
-# ====================================================================== Tên cửa hàng
-# (Các biểu thức dưới đây viết dạng KHÔNG DẤU vì được so khớp trên văn bản đã qua fold())
+
+
 META_WORDS = re.compile(
     r"(hoa\s*don|phieu|\bbill\b|receipt|invoice|dia\s*chi|d/c|\bdc\b|\bdt\b|sdt|\btel\b|hotline|"
     r"\bmst\b|ma\s*so\s*thue|www|http|@|\bngay\b|\bdate\b|so\s*hd|\bpos\b|\bquay\b|thu\s*ngan|\bgio\b|\bvat\b|gtgt|"
@@ -209,14 +209,14 @@ def find_store_name(lines):
             continue
         s = line.strip()
         if PHONE.search(s):
-            s_np = re.sub(r"\s+", " ", PHONE.sub(" ", s)).strip(" -.,:")   # "0905.630.181 CTY TNHH MAI" -> "CTY TNHH MAI"
+            s_np = re.sub(r"\s+", " ", PHONE.sub(" ", s)).strip(" -.,:")
             if _letters(s_np) >= 3 and not any(ch.isdigit() for ch in s_np):
                 s = s_np
                 nxt = lines[idx + 1].strip() if idx + 1 < len(lines) else ""
                 if (nxt and _letters(nxt) >= 2 and not any(ch.isdigit() for ch in nxt) and len(nxt.split()) <= 3
                         and not META_WORDS.search(folded[idx + 1])
                         and sum(ch.isupper() for ch in nxt) / max(_letters(nxt), 1) > 0.7):
-                    s = s + " " + nxt                                        # tên bị xuống dòng: "... MAI" / "HỘI AN"
+                    s = s + " " + nxt
         f = fold(s)
         letters = _letters(s)
         if (letters < 3 or META_WORDS.search(f) or DATE_ANY.search(s) or PHONE.search(s)
@@ -225,9 +225,9 @@ def find_store_name(lines):
         digits = sum(ch.isdigit() for ch in s)
         if digits > letters:
             continue
-        score = max(8 - idx, 0)  # dòng càng gần đầu càng ưu tiên
+        score = max(8 - idx, 0)
         if idx in above_address:
-            score += 5           # dòng ngay trên địa chỉ rất có khả năng là tên cửa hàng
+            score += 5
         if STORE_WORDS.search(f):
             score += 4
         upper = sum(ch.isupper() for ch in s)
@@ -240,7 +240,7 @@ def find_store_name(lines):
     return best
 
 
-# ====================================================================== Tổng tiền
+
 P1 = re.compile(rf"({T}\s*({C}\s*)?thanh\s*toan|{T}\s*tien\s*thanh\s*toan|phai\s*thanh\s*toan|"
                 rf"tien\s*phai\s*tra|khach\s*(phai\s*)?tra|grand\s*total|amount\s*due|{T}\s*tien\s*phai|"
                 rf"sau\s*(khi\s*)?(g\w{{0,2}}m\s*gia|chiet\s*khau|khuyen\s*mai|\bck\b|\bkm\b))")
@@ -272,8 +272,8 @@ def find_total(lines):
             if value:
                 hits.append(value)
         if hits:
-            return hits[-1], None  # lấy dòng tổng ở dưới cùng
-    # Dự phòng: số tiền lớn nhất trên hóa đơn (bỏ qua dãy số giống số điện thoại)
+            return hits[-1], None
+
     values = []
     for line, f in zip(lines, folded):
         if re.search(r"(sdt|\bdt\b|\btel\b|hotline|\bmst\b|ma\s*so)", f) or PHONE.search(line):
@@ -288,7 +288,7 @@ def find_total(lines):
     return None, None
 
 
-# ====================================================================== Danh sách sản phẩm
+
 NON_ITEM = re.compile(
     rf"(\b{T}\b|total|thanh\s*toan|tam\s*tinh|subtotal|\bvat\b|\bthue\b|chiet\s*khau|giam\s*gia|khuyen\s*mai|"
     rf"khach\s*dua|tien\s*thua|tien\s*mat|tra\s*lai|tien\s*thoi|cam\s*on|hotline|website|www\.|http|\bmst\b|"
@@ -310,7 +310,7 @@ ITEM_TAIL = re.compile(rf"^(?P<name>.*?)(?P<nums>(?:\s+(?:{NUM})){{1,4}})$")
 ONLY_NUMS = re.compile(rf"^(?:{NUM})(?:\s+(?:{NUM})){{0,3}}$")
 
 
-# Cột "Ghi chú" cuối bảng (vd "giá tăng") nằm sau thành tiền làm dòng không còn kết thúc bằng số
+
 NOTE_TAIL = re.compile(r"^(?P<body>.*?\d{1,3}(?:[.,]\d{3})+)\s+(?P<note>(?:[^\W\d_]+\s*){1,3})$")
 
 
@@ -323,7 +323,7 @@ def _is_plain_qty(tok, maxd=2):
     return bool(re.fullmatch(rf"\d{{1,{maxd}}}(?:[.,]\d{{1,2}})?", tok))
 
 
-# Các từ thường gặp trong dòng tiêu đề cột (kể cả khi ô tiêu đề bị xuống dòng: "Đơn / giá")
+
 HEADER_VOCAB = {"tt", "stt", "san", "pham", "ten", "hang", "hoa", "don", "gia", "sl", "so", "luong", "thanh",
                 "tien", "dvt", "dg", "t.tien", "d.gia", "ma", "dien", "giai", "mat", "qty", "price",
                 "amount", "item", "description", "t", "chiet", "khau", "ck"}
@@ -350,7 +350,7 @@ def _interpret_numbers(tokens, order_hint=None):
     n = len(tokens)
     try:
         if n == 4:
-            # Hóa đơn có cột chiết khấu: Đơn giá, SL, Chiết khấu, Thành tiền (hoặc SL, Đơn giá, CK, Thành tiền)
+
             amount, discount = parse_money(tokens[3]), parse_money(tokens[2])
             for q, p in ((tokens[1], tokens[0]), (tokens[0], tokens[1])):
                 if not _is_plain_qty(q, 3):
@@ -364,13 +364,13 @@ def _interpret_numbers(tokens, order_hint=None):
             tried = []
             for order in ("qpa", "pqa"):
                 q, p = (tokens[0], tokens[1]) if order == "qpa" else (tokens[1], tokens[0])
-                if not _is_plain_qty(q, 3):   # "4,000" không thể là số lượng
+                if not _is_plain_qty(q, 3):
                     continue
                 qty, price = parse_qty(q), parse_money(p)
                 tried.append((order, qty, price))
                 if abs(qty * price - amount) <= 0.02 * amount + 1:
                     return qty, price, amount, False
-            if tried:  # không thứ tự nào khớp: theo tiêu đề cột, tự suy đơn giá = thành tiền / SL
+            if tried:
                 _, qty, price = next((t for t in tried if t[0] == order_hint), tried[0])
                 if qty:
                     price = round(amount / qty)
@@ -380,11 +380,11 @@ def _interpret_numbers(tokens, order_hint=None):
         if n == 2:
             a, b = tokens
             amount = parse_money(b)
-            if _is_plain_qty(a):  # "2 50.000" -> SL=2, thành tiền=50.000
+            if _is_plain_qty(a):
                 qty = parse_qty(a)
                 price = round(amount / qty) if qty else amount
                 return qty, price, amount, False
-            price = parse_money(a)  # "25.000 50.000" -> đơn giá, thành tiền
+            price = parse_money(a)
             ratio = amount / price if price else 1
             qty = round(ratio) if abs(ratio - round(ratio)) < 0.01 and round(ratio) >= 1 else 1
             return qty, price, amount, qty * price != amount
@@ -417,7 +417,7 @@ def find_items(lines, ys=None):
     trong cùng một ô của bảng (VD "RUỘT BÚT GEL -" / "CG97 - XANH - ... số liệu" / "(Cái)")."""
     folded = [fold(l) for l in lines]
 
-    # 1) Xác định vùng chứa sản phẩm
+
     header_idx = None
     for i, f in enumerate(folded):
         if sum(bool(re.search(h, f)) for h in HEADER_HINTS) >= 2:
@@ -425,7 +425,7 @@ def find_items(lines, ys=None):
             break
     start = 0 if header_idx is None else header_idx + 1
     while start < len(lines) and header_idx is not None and _is_header_remnant(folded[start]):
-        start += 1       # bỏ nốt phần tiêu đề bị xuống dòng ("giá tiền")
+        start += 1
     order_hint = _column_order(" ".join(folded[header_idx:start])) if header_idx is not None else None
     end = len(lines)
     for i in range(start, len(lines)):
@@ -433,18 +433,18 @@ def find_items(lines, ys=None):
             end = i
             break
 
-    # 2) Phân loại từng dòng: item (tên + số) / cont (chỉ có số) / name (chỉ có tên) / index / skip
+
     kinds = {}
     for i in range(start, end):
         s, f = _strip_note(_normalize(lines[i])), folded[i]
         if EXPIRY_RE.search(f):
-            kinds[i] = ("ignore",)       # "Ngày hết hạn: ..." xen giữa tên hàng và dòng số liệu: bỏ qua nhưng không ngắt tên hàng
+            kinds[i] = ("ignore",)
         elif not s or NON_ITEM.search(f) or DATE_ANY.search(s) or PHONE.search(s) or _is_header_remnant(f):
             kinds[i] = ("skip",)
         elif ONLY_NUMS.match(s):
             toks = s.split()
             if len(toks) == 1 and re.fullmatch(r"\d{1,2}", toks[0]):
-                kinds[i] = ("index",)                 # số thứ tự đứng riêng một dòng
+                kinds[i] = ("index",)
             else:
                 res = _interpret_numbers(toks, order_hint)
                 kinds[i] = ("cont", res) if res and res[2] >= 500 else ("skip",)
@@ -454,7 +454,7 @@ def find_items(lines, ys=None):
                 toks = m.group("nums").split()
                 res = _interpret_numbers(toks, order_hint)
                 name_part = m.group("name")
-                if len(toks) == 4 and (not res or res[3]):   # 4 số không khớp: số đầu là phần của tên (vd "200 trang")
+                if len(toks) == 4 and (not res or res[3]):
                     res = _interpret_numbers(toks[1:], order_hint)
                     name_part = name_part + " " + toks[0]
                 piece = _strip_index(name_part)
@@ -470,9 +470,9 @@ def find_items(lines, ys=None):
                 return j
         return None
 
-    # 3) Ghép thành các sản phẩm
+
     items, pending = [], []
-    last_anchor = None          # chỉ số dòng chứa số liệu của sản phẩm trước (nếu dòng đó có cả tên)
+    last_anchor = None
     for i in range(start, end):
         kind = kinds[i]
         if kind[0] == "ignore":
@@ -481,13 +481,13 @@ def find_items(lines, ys=None):
             pending = []
         elif kind[0] == "name":
             if ys is not None and last_anchor is not None and not pending:
-                # Dòng tên nằm gần dòng số liệu của sản phẩm trước hơn sản phẩm sau -> là phần đuôi tên
-                # (VD "(Cái)"); ngược lại là phần đầu tên của sản phẩm kế tiếp.
+
+
                 j = next_anchor(i)
                 d_prev = ys[i] - ys[last_anchor]
                 d_next = (ys[j] - ys[i]) if j is not None else float("inf")
                 if d_prev <= d_next * 0.9:
-                    items[-1]["_raw"] += " " + kind[1]       # giữ nguyên dấu "-" giữa các mảnh tên
+                    items[-1]["_raw"] += " " + kind[1]
                     items[-1]["name"] = _finalize_name(items[-1]["_raw"])
                     continue
             pending.append(kind[1])
@@ -496,7 +496,7 @@ def find_items(lines, ys=None):
                 items.append(_make_item(" ".join(pending), kind[1]))
             pending, last_anchor = [], None
         elif kind[0] == "item":
-            # Ghép các dòng tên đứng trước chỉ khi đang ở trong bảng (đã thấy dòng tiêu đề cột)
+
             prefix = pending if header_idx is not None else []
             items.append(_make_item(" ".join(prefix + [kind[1]]), kind[2]))
             pending, last_anchor = [], i
@@ -505,7 +505,7 @@ def find_items(lines, ys=None):
     return items
 
 
-# ====================================================================== Hàm chính
+
 def extract_from_lines(lines, confidence=None, ys=None):
     """Trích xuất toàn bộ trường thông tin từ danh sách dòng văn bản (ys: toạ độ y từng dòng, tuỳ chọn)."""
     pairs = [(l.strip(), ys[i] if ys is not None else None) for i, l in enumerate(lines) if l and l.strip()]

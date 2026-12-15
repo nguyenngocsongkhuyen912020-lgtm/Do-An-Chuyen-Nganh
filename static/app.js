@@ -1,4 +1,3 @@
-/* Giao diện hệ thống trích xuất hóa đơn – JavaScript thuần, không cần thư viện ngoài. */
 "use strict";
 
 const $ = (id) => document.getElementById(id);
@@ -9,8 +8,6 @@ const state = {
   editingId: null,     // khác null khi đang sửa một hóa đơn đã lưu
   busy: false,
 };
-
-// ---------------------------------------------------------------- Tiện ích
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const money = (n) => Math.round(Number(n) || 0).toLocaleString("vi-VN") + " ₫";
 const ICON_TRASH = '<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
@@ -24,8 +21,6 @@ function toast(msg, type = "ok") {
   clearTimeout(toast._t);
   toast._t = setTimeout(() => (t.hidden = true), type === "error" ? 6000 : 3500);
 }
-
-// Thông báo lỗi thân thiện cho người dùng; chi tiết kỹ thuật vẫn xem được trong Console (F12)
 function friendlyError(msg) {
   if (/nhận dạng|OCR|Paddle|Unimplemented/i.test(msg)) return "Không nhận dạng được ảnh này. Hãy thử ảnh rõ nét hơn hoặc nhập tay.";
   if (/Failed to fetch|NetworkError/i.test(msg)) return "Không kết nối được máy chủ. Hãy kiểm tra ứng dụng còn đang chạy không.";
@@ -39,8 +34,6 @@ async function api(url, options) {
   if (!res.ok) throw new Error(data.error || `Lỗi máy chủ (${res.status})`);
   return data;
 }
-
-// ---------------------------------------------------------------- Tabs
 document.querySelectorAll(".tab").forEach((btn) =>
   btn.addEventListener("click", () => showTab(btn.dataset.tab)));
 
@@ -49,8 +42,6 @@ function showTab(name) {
   document.querySelectorAll(".tabpane").forEach((p) => p.classList.toggle("active", p.id === "tab-" + name));
   if (name === "history") loadHistory();
 }
-
-// ---------------------------------------------------------------- Bảng sản phẩm
 function addRow(item = {}) {
   const tr = document.createElement("tr");
   if (item.needs_review) tr.classList.add("review");
@@ -61,7 +52,6 @@ function addRow(item = {}) {
     <td><input type="number" class="i-amount num" min="0" step="any" value="${item.amount ?? 0}"></td>
     <td><button class="icon-btn" title="Xóa dòng" aria-label="Xóa dòng">${ICON_TRASH}</button></td>`;
   const qty = tr.querySelector(".i-qty"), price = tr.querySelector(".i-price"), amount = tr.querySelector(".i-amount");
-  // Khi sửa SL hoặc đơn giá -> tự tính lại thành tiền
   const recalc = () => { amount.value = Math.round((+qty.value || 0) * (+price.value || 0) * 100) / 100; updateSumHint(); };
   qty.addEventListener("input", recalc);
   price.addEventListener("input", recalc);
@@ -92,8 +82,6 @@ function updateSumHint() {
 }
 $("total").addEventListener("input", updateSumHint);
 $("btnAddRow").addEventListener("click", () => addRow({ quantity: 1, unit_price: 0, amount: 0 }));
-
-// ---------------------------------------------------------------- Hiển thị kết quả
 function fillForm(data) {
   $("storeName").value = data.store_name || "";
   $("invoiceDate").value = data.invoice_date || "";
@@ -135,8 +123,6 @@ function resetAll() {
   $("editBadge").hidden = true;
   $("btnSave").textContent = "Lưu hóa đơn";
 }
-
-// ---------------------------------------------------------------- Tải ảnh & OCR
 async function handleFile(file) {
   if (!file || state.busy) return;
   if (!file.type.startsWith("image/")) { toast("Vui lòng chọn file ảnh.", "error"); return; }
@@ -171,8 +157,6 @@ const dz = $("dropzone");
 ["dragleave", "drop"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove("drag"); }));
 dz.addEventListener("drop", (e) => handleFile(e.dataTransfer.files[0]));
 $("btnReset").addEventListener("click", resetAll);
-
-// ---------------------------------------------------------------- Lưu hóa đơn
 $("btnSave").addEventListener("click", async () => {
   const payload = {
     store_name: $("storeName").value.trim(),
@@ -195,8 +179,6 @@ $("btnSave").addEventListener("click", async () => {
     showTab("history");
   } catch (e) { toast(e.message, "error"); }
 });
-
-// ---------------------------------------------------------------- Lịch sử
 function filterParams() {
   const p = new URLSearchParams();
   if ($("fQ").value.trim()) p.set("q", $("fQ").value.trim());
@@ -254,6 +236,4 @@ $("listBody").addEventListener("click", async (e) => {
 $("btnFilter").addEventListener("click", loadHistory);
 $("fQ").addEventListener("keydown", (e) => { if (e.key === "Enter") loadHistory(); });
 $("btnExport").addEventListener("click", () => { window.location.href = "/api/export.xlsx?" + filterParams(); });
-
-// ---------------------------------------------------------------- Khởi động
 resetAll();

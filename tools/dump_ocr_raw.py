@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+
 """Chạy OCR một lần cho cả thư mục ảnh và lưu kết quả OCR thô của từng ảnh.
 
 Chạy trong D:\\hoadon-ocr (đã bật venv):
@@ -14,7 +14,7 @@ import sys
 import time
 from pathlib import Path
 
-# Khi chuyển hướng đầu ra vào file (*> log.txt), Windows dùng bảng mã cp1252 và sẽ báo lỗi khi in chữ tiếng Việt.
+
 for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):
         _stream.reconfigure(encoding="utf-8", errors="replace")
@@ -22,7 +22,7 @@ for _stream in (sys.stdout, sys.stderr):
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-import ocr_engine  # noqa: E402
+import ocr_engine
 
 EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 
@@ -43,7 +43,7 @@ def main():
         sys.exit(f"Không thấy ảnh nào trong {args.images}")
 
     for k, path in enumerate(files, 1):
-        print(f"=== [{k}/{len(files)}] {path.name}", flush=True)   # dòng này giúp đọc log biết thông báo [OCR] thuộc ảnh nào
+        print(f"=== [{k}/{len(files)}] {path.name}", flush=True)
         t0 = time.time()
         items = ocr_engine.run_ocr(path)
         target = out_dir / f"ocr_raw_{path.stem}.txt"

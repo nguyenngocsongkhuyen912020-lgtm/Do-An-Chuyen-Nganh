@@ -1,8 +1,8 @@
-# -*- coding: utf-8 -*-
+
 """Đánh giá độ chính xác của hệ thống trên tập hóa đơn thử nghiệm.
 
 Cách dùng:
-    python tools/evaluate.py                                  # dùng sample_invoices + evaluation/ground_truth.json
+    python tools/evaluate.py
     python tools/evaluate.py --images ảnh_của_tôi --truth evaluation/ground_truth.json
 
 File ground_truth.json: với mỗi ảnh, bạn tự gõ đáp án đúng (tên cửa hàng, ngày, tổng tiền, các sản phẩm).
@@ -19,8 +19,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-import extractor  # noqa: E402
-import ocr_engine  # noqa: E402
+import extractor
+import ocr_engine
 
 
 def sim(a, b):
@@ -51,7 +51,7 @@ def main():
             for g in gt_items)
         rows.append({
             "ảnh": name,
-            # đáp án không có tên cửa hàng (null/trống) -> "" = không chấm tiêu chí này
+
             "tên cửa hàng đúng": (int(sim(gt["store_name"], res["store_name"]) >= 0.8) if gt.get("store_name") else ""),
             "ngày đúng": int(gt["invoice_date"] == res["invoice_date"]),
             "tổng tiền đúng": int(gt["total"] == res["total"]),
@@ -68,10 +68,10 @@ def main():
     tot_gt = sum(r["sản phẩm thực tế"] for r in rows)
     tot_pred = sum(r["sản phẩm nhận được"] for r in rows)
     tot_ok = sum(r["sản phẩm đúng"] for r in rows)
-    store_rows = [r for r in rows if r["tên cửa hàng đúng"] != ""]   # chỉ các ảnh có tên cửa hàng trong đáp án
+    store_rows = [r for r in rows if r["tên cửa hàng đúng"] != ""]
 
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    with open(args.out, "w", newline="", encoding="utf-8-sig") as f:  # utf-8-sig để Excel mở không lỗi font
+    with open(args.out, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)

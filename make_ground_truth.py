@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+
 """Chuyển file Excel đáp án (ground_truth_template.xlsx) thành file ground_truth JSON đúng định dạng của tools/evaluate.py,
 đồng thời kiểm tra lỗi gõ.
 
@@ -65,18 +65,18 @@ def main():
 
     ws = load_workbook(args.xlsx, data_only=True)["GroundTruth"]
     errors, warnings = [], []
-    invoices = {}   # file -> dict
+    invoices = {}
 
     header = [str(c.value or "").strip() for c in ws[1]]
     idx = {h: i for i, h in enumerate(header) if h}
-    has_check_col = "da_kiem_tra" in idx          # file do prefill_ground_truth.py tạo ra thì có cột này
+    has_check_col = "da_kiem_tra" in idx
 
     for r, row in enumerate(ws.iter_rows(min_row=2, values_only=True), start=2):
         cell = lambda h: row[idx[h]] if h in idx and idx[h] < len(row) else None
         file, store, dt, total, name, qty, price, amount = (cell(h) for h in
             ("file", "store", "date", "total", "name", "qty", "price", "amount"))
         if not any([file, store, dt, total, name, qty, price, amount]):
-            continue   # dòng trống
+            continue
         where = f"dòng {r}"
         file = str(file or "").strip()
         if not file:
@@ -90,7 +90,7 @@ def main():
         for label, val in (("total", total_n), ("qty", qty_n), ("price", price_n), ("amount", amount_n)):
             if val is None:
                 errors.append(f"{where} ({file}): '{label}' phải là số")
-        # store để trống là hợp lệ: hóa đơn không in tên cửa hàng, evaluate.py sẽ bỏ qua tiêu chí này
+
         if not str(name or "").strip():
             errors.append(f"{where} ({file}): thiếu tên sản phẩm")
         if None in (qty_n, price_n, amount_n):
@@ -99,7 +99,7 @@ def main():
             warnings.append(f"{where} ({file}): SL x giá = {qty_n * price_n} nhưng thành tiền = {amount_n}")
 
         inv = invoices.setdefault(file, {"store": norm_store(store), "date": d, "total": total_n, "items": [], "row": r})
-        # thông tin chung phải giống nhau ở mọi dòng của cùng một hóa đơn
+
         for label, cur, new in (("store", inv["store"], norm_store(store)), ("date", inv["date"], d), ("total", inv["total"], total_n)):
             if cur != new:
                 errors.append(f"{where} ({file}): '{label}' khác với dòng đầu của hóa đơn này ('{cur}' và '{new}')")

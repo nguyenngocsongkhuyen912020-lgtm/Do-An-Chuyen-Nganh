@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+
 """Kiểm thử API Flask với cơ sở dữ liệu tạm và OCR giả lập (không cần cài PaddleOCR).
 
 Có thêm kiểm thử đăng ký / đăng nhập / đăng xuất và việc mỗi người dùng chỉ thấy hóa đơn của mình.
@@ -18,9 +18,9 @@ TMP = Path(tempfile.mkdtemp())
 config.DB_PATH = TMP / "test.db"
 config.UPLOAD_DIR = TMP / "uploads"
 
-import app as appmod            # noqa: E402
-import ocr_engine               # noqa: E402
-from ocr_engine import OcrItem  # noqa: E402
+import app as appmod
+import ocr_engine
+from ocr_engine import OcrItem
 
 SAMPLE = ROOT / "sample_invoices" / "mau1_sieu_thi.png"
 PASSWORD = "matkhau123"
@@ -40,7 +40,7 @@ def sample_invoice(store="Cửa hàng thử"):
             "items": [{"name": "Món thử", "quantity": 1, "unit_price": 1000, "amount": 1000}]}
 
 
-# Người dùng đầu tiên (đã đăng nhập) dùng cho các test API; `anon` là người chưa đăng nhập
+
 client = new_client("tester")
 anon = appmod.app.test_client()
 
@@ -74,12 +74,12 @@ def test_extract_and_crud_flow():
     assert 0.9 < data["confidence"] < 1
     assert (config.UPLOAD_DIR / data["image_file"]).exists()
 
-    # Lưu
+
     r = client.post("/api/invoices", json=data)
     assert r.status_code == 201
     inv_id = r.get_json()["id"]
 
-    # Danh sách + tìm kiếm có dấu, không phân biệt hoa thường
+
     r = client.get("/api/invoices").get_json()
     assert r["summary"]["count"] == 1 and r["summary"]["sum_total"] == 76000
     assert len(client.get("/api/invoices?q=hải châu").get_json()["invoices"]) == 1
@@ -87,7 +87,7 @@ def test_extract_and_crud_flow():
     assert len(client.get("/api/invoices?q=không-có").get_json()["invoices"]) == 0
     assert len(client.get("/api/invoices?from=2026-11-01").get_json()["invoices"]) == 0
 
-    # Xem chi tiết + sửa
+
     inv = client.get(f"/api/invoices/{inv_id}").get_json()
     assert len(inv["items"]) == 2
     inv["items"].append({"name": "Kẹo", "quantity": 1, "unit_price": 5000, "amount": 5000})
@@ -95,29 +95,29 @@ def test_extract_and_crud_flow():
     assert client.put(f"/api/invoices/{inv_id}", json=inv).status_code == 200
     assert len(client.get(f"/api/invoices/{inv_id}").get_json()["items"]) == 3
 
-    # Ảnh được phục vụ
+
     assert client.get(f"/uploads/{inv['image_file']}").status_code == 200
     assert client.get("/uploads/../app.py").status_code == 404
 
-    # Xuất Excel
+
     r = client.get("/api/export.xlsx")
     assert r.status_code == 200 and r.data[:2] == b"PK"
     from openpyxl import load_workbook
     wb = load_workbook(io.BytesIO(r.data))
     assert wb.sheetnames == ["Hóa đơn", "Chi tiết sản phẩm"]
-    assert wb["Chi tiết sản phẩm"].max_row == 4  # tiêu đề + 3 sản phẩm
+    assert wb["Chi tiết sản phẩm"].max_row == 4
 
-    # Xóa (và xóa luôn ảnh)
+
     assert client.delete(f"/api/invoices/{inv_id}").status_code == 200
     assert client.get(f"/api/invoices/{inv_id}").status_code == 404
     assert not (config.UPLOAD_DIR / inv["image_file"]).exists()
 
 
 def test_validation_errors():
-    assert client.post("/api/extract").status_code == 400                                  # thiếu file
+    assert client.post("/api/extract").status_code == 400
     r = client.post("/api/extract", data={"image": (io.BytesIO(b"x"), "a.txt")}, content_type="multipart/form-data")
-    assert r.status_code == 400                                                           # sai định dạng
-    assert client.post("/api/invoices", json={}).status_code == 400                       # hóa đơn trống
+    assert r.status_code == 400
+    assert client.post("/api/invoices", json={}).status_code == 400
     assert client.post("/api/invoices", json={"store_name": "A", "invoice_date": "31-02-2026"}).status_code == 400
     assert client.get("/api/invoices/9999").status_code == 404
     assert client.delete("/api/invoices/9999").status_code == 404
@@ -130,7 +130,7 @@ def test_invalid_image_content_is_rejected():
         r = client.post("/api/extract", data={"image": (io.BytesIO(b"not an image"), "fake.png")},
                         content_type="multipart/form-data")
         assert r.status_code == 400 and "ảnh" in r.get_json()["error"]
-        assert list(config.UPLOAD_DIR.glob("*")) == []   # file lỗi không bị giữ lại trên đĩa
+        assert list(config.UPLOAD_DIR.glob("*")) == []
     finally:
         ocr_engine.run_ocr = fake_ocr
 
@@ -139,11 +139,11 @@ def test_index_page():
     r = client.get("/")
     body = r.get_data(as_text=True)
     assert r.status_code == 200 and "Trích xuất hóa đơn" in body
-    assert "tester" in body and "Đăng xuất" in body       # tên người dùng + nút đăng xuất
+    assert "tester" in body and "Đăng xuất" in body
     assert client.get("/static/app.js").status_code == 200
 
 
-# ------------------------------------------------------------------ Đăng nhập
+
 def test_requires_login():
     """Chưa đăng nhập: trang chủ chuyển về /login, API và ảnh trả 401."""
     r = anon.get("/")
@@ -159,27 +159,27 @@ def test_requires_login():
 
 def test_register_login_logout():
     c = appmod.app.test_client()
-    # Dữ liệu đăng ký không hợp lệ
+
     bad = [
-        {"username": "ab", "password": PASSWORD, "confirm": PASSWORD},            # tên quá ngắn
-        {"username": "có dấu", "password": PASSWORD, "confirm": PASSWORD},        # ký tự không hợp lệ
-        {"username": "nguoidung1", "password": "123", "confirm": "123"},          # mật khẩu quá ngắn
-        {"username": "nguoidung1", "password": PASSWORD, "confirm": "khac12345"}, # nhập lại không khớp
+        {"username": "ab", "password": PASSWORD, "confirm": PASSWORD},
+        {"username": "có dấu", "password": PASSWORD, "confirm": PASSWORD},
+        {"username": "nguoidung1", "password": "123", "confirm": "123"},
+        {"username": "nguoidung1", "password": PASSWORD, "confirm": "khac12345"},
     ]
     for form in bad:
         assert c.post("/register", data=form).status_code == 400, form
-    # Đăng ký đúng -> tự đăng nhập
+
     assert c.post("/register", data={"username": "nguoidung1", "password": PASSWORD,
                                      "confirm": PASSWORD}).status_code == 302
     assert c.get("/api/invoices").status_code == 200
-    # Tên đăng nhập trùng (không phân biệt hoa thường)
+
     other = appmod.app.test_client()
     assert other.post("/register", data={"username": "NguoiDung1", "password": PASSWORD,
                                          "confirm": PASSWORD}).status_code == 400
-    # Đăng xuất
+
     assert c.get("/logout").status_code == 302
     assert c.get("/api/invoices").status_code == 401
-    # Đăng nhập sai / đúng
+
     assert c.post("/login", data={"username": "nguoidung1", "password": "sai-mat-khau"}).status_code == 401
     assert c.post("/login", data={"username": "khong-ton-tai", "password": PASSWORD}).status_code == 401
     assert c.post("/login", data={"username": "nguoidung1", "password": PASSWORD}).status_code == 302
@@ -195,20 +195,20 @@ def test_password_is_hashed():
 
 
 def test_users_only_see_their_own_invoices():
-    a = client                      # tester
+    a = client
     b = new_client("nguoidung2")
     inv_id = a.post("/api/invoices", json=sample_invoice("Cửa hàng của A")).get_json()["id"]
     try:
-        # A thấy hóa đơn của mình
+
         assert a.get(f"/api/invoices/{inv_id}").status_code == 200
         assert any(i["id"] == inv_id for i in a.get("/api/invoices").get_json()["invoices"])
-        # B không thấy, không sửa, không xóa được hóa đơn của A
+
         assert b.get("/api/invoices").get_json()["invoices"] == []
         assert b.get(f"/api/invoices/{inv_id}").status_code == 404
         assert b.put(f"/api/invoices/{inv_id}", json=sample_invoice("B sửa trộm")).status_code == 404
         assert b.delete(f"/api/invoices/{inv_id}").status_code == 404
         assert a.get(f"/api/invoices/{inv_id}").get_json()["store_name"] == "Cửa hàng của A"
-        # Xuất Excel của B không chứa hóa đơn của A
+
         from openpyxl import load_workbook
         wb = load_workbook(io.BytesIO(b.get("/api/export.xlsx").data))
         assert wb["Hóa đơn"].max_row == 1 and wb["Chi tiết sản phẩm"].max_row == 1

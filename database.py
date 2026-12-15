@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+
 """Lớp truy cập cơ sở dữ liệu SQLite (3 bảng: users, invoices, invoice_items)."""
 import sqlite3
 from contextlib import contextmanager
@@ -55,14 +55,14 @@ def init_db():
     config.DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     with get_conn() as conn:
         conn.executescript(SCHEMA)
-        # Cơ sở dữ liệu cũ (tạo trước khi có đăng nhập) chưa có cột user_id -> thêm vào
+
         cols = [r["name"] for r in conn.execute("PRAGMA table_info(invoices)")]
         if "user_id" not in cols:
             conn.execute("ALTER TABLE invoices ADD COLUMN user_id INTEGER")
         conn.execute("CREATE INDEX IF NOT EXISTS idx_invoices_user ON invoices(user_id)")
 
 
-# ---------------------------------------------------------------- Người dùng
+
 def create_user(username, password_hash):
     """Tạo người dùng. Trả về id mới, hoặc None nếu tên đăng nhập đã tồn tại.
     Người dùng đầu tiên sẽ nhận luôn các hóa đơn cũ chưa có chủ (tạo trước khi có đăng nhập)."""
@@ -92,7 +92,7 @@ def get_user_by_id(user_id):
     return dict(row) if row else None
 
 
-# ---------------------------------------------------------------- Hóa đơn
+
 def _insert_items(conn, invoice_id, items):
     conn.executemany(
         "INSERT INTO invoice_items (invoice_id, name, quantity, unit_price, amount) VALUES (?,?,?,?,?)",
@@ -185,7 +185,7 @@ def list_invoices(q="", date_from=None, date_to=None, user_id=None):
     sql += " GROUP BY i.id ORDER BY COALESCE(i.invoice_date, '') DESC, i.id DESC"
     with get_conn() as conn:
         rows = [dict(r) for r in conn.execute(sql, params)]
-    q = (q or "").strip().casefold()   # lọc bằng Python để tìm kiếm tiếng Việt có dấu không phân biệt hoa/thường
+    q = (q or "").strip().casefold()
     if q:
         rows = [r for r in rows if q in r["store_name"].casefold() or q in r["item_names"].casefold()]
     for r in rows:

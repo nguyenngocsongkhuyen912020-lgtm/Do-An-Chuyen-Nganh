@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+
 """Backend Flask: API trích xuất hóa đơn bằng OCR + quản lý dữ liệu + giao diện web + đăng nhập."""
 import os
 os.environ["FLAGS_use_onednn"] = "0"
@@ -53,7 +53,7 @@ SAFE_FILENAME = re.compile(r"^[0-9a-f]{32}\.(jpg|jpeg|png|bmp|webp)$")
 USERNAME_RE = re.compile(r"^[A-Za-z0-9_.]{3,30}$")
 
 
-# ------------------------------------------------------------------ Tiện ích
+
 def error(message, status=400):
     return jsonify({"error": message}), status
 
@@ -115,7 +115,7 @@ def summary_of(rows):
     return {"count": len(rows), "sum_total": total, "avg_total": total / len(rows) if rows else 0}
 
 
-# ------------------------------------------------------------------ Đăng nhập
+
 def login_required(view):
     """Chưa đăng nhập: trang web -> chuyển về trang đăng nhập; API và ảnh -> trả lỗi 401."""
     @wraps(view)
@@ -188,7 +188,7 @@ def logout():
     return redirect(url_for("login"))
 
 
-# ------------------------------------------------------------------ Trang chủ & file ảnh
+
 @app.route("/")
 @login_required
 def index():
@@ -203,7 +203,7 @@ def uploaded_file(filename):
     return send_from_directory(config.UPLOAD_DIR, filename)
 
 
-# ------------------------------------------------------------------ API: trích xuất
+
 @app.post("/api/extract")
 @login_required
 def api_extract():
@@ -225,7 +225,7 @@ def api_extract():
     except ValueError as e:
         path.unlink(missing_ok=True)
         return error(str(e))
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         path.unlink(missing_ok=True)
         app.logger.exception("Lỗi OCR")
         return error(f"Lỗi khi nhận dạng ảnh: {e}", 500)
@@ -233,7 +233,7 @@ def api_extract():
     return jsonify(result)
 
 
-# ------------------------------------------------------------------ API: hóa đơn (mỗi người chỉ thấy hóa đơn của mình)
+
 @app.get("/api/invoices")
 @login_required
 def api_list():
@@ -279,7 +279,7 @@ def api_delete(invoice_id):
     return jsonify({"deleted": invoice_id})
 
 
-# ------------------------------------------------------------------ API: xuất Excel
+
 @app.get("/api/export.xlsx")
 @login_required
 def api_export():
@@ -312,7 +312,7 @@ def api_export():
             ws.column_dimensions[get_column_letter(col)].width = min(max(width, 10), 50)
         for col in money_cols:
             for c in ws[get_column_letter(col)][1:]:
-                c.number_format = "#,##0"
+                c.number_format = "
         ws.freeze_panes = "A2"
 
     buf = io.BytesIO()
@@ -322,7 +322,7 @@ def api_export():
                      mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
 
-# ------------------------------------------------------------------ Xử lý lỗi chung
+
 @app.errorhandler(413)
 def too_large(_e):
     return error(f"Ảnh quá lớn (tối đa {config.MAX_UPLOAD_MB} MB).", 413)
@@ -333,10 +333,10 @@ def not_found(_e):
     return error("Không tìm thấy.", 404)
 
 
-# ------------------------------------------------------------------ Chạy ứng dụng
+
 if __name__ == "__main__":
     cleanup_uploads()
-    # Nạp sẵn mô hình OCR ở luồng nền để lần nhận dạng đầu tiên nhanh hơn
+
     threading.Thread(target=lambda: ocr_engine.get_engine(), daemon=True).start()
     print(f"\n=> Mở trình duyệt tại: http://{config.HOST}:{config.PORT}\n")
     app.run(host=config.HOST, port=config.PORT, debug=False, threaded=True)

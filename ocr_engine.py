@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+
 """Module OCR: đọc ảnh, tiền xử lý và nhận dạng văn bản bằng PaddleOCR.
 
 Kết quả trả về là danh sách OcrItem (văn bản + độ tin cậy + toạ độ 4 góc),
@@ -19,10 +19,10 @@ import config
 class OcrItem:
     text: str
     score: float
-    box: list  # [[x1,y1],[x2,y2],[x3,y3],[x4,y4]]
+    box: list
 
 
-# ---------------------------------------------------------------- Ảnh
+
 def load_image(path):
     """Đọc ảnh (hỗ trợ đường dẫn có dấu tiếng Việt trên Windows). Trả về None nếu không phải ảnh."""
     try:
@@ -45,7 +45,7 @@ def preprocess(img):
     return img
 
 
-# ---------------------------------------------------------------- PaddleOCR
+
 class PaddleEngine:
     def __init__(self):
         import paddleocr
@@ -53,7 +53,7 @@ class PaddleEngine:
 
         self.major = int(str(getattr(paddleocr, "__version__", "3")).split(".")[0])
         last_err = None
-        # Thử lần lượt: tiếng Việt -> hệ chữ Latin -> tiếng Anh
+
         for lang in dict.fromkeys([config.OCR_LANG, "latin", "en"]):
             try:
                 if self.major >= 3:
@@ -64,12 +64,12 @@ class PaddleEngine:
                         use_doc_unwarping=False,
                         use_textline_orientation=False,
                     )
-                else:  # PaddleOCR 2.x
+                else:
                     self.ocr = PaddleOCR(lang=lang, use_angle_cls=True, show_log=False)
                 self.lang = lang
                 print(f"[OCR] PaddleOCR {self.major}.x đã sẵn sàng (lang={lang})")
                 return
-            except Exception as e:  # noqa: BLE001
+            except Exception as e:
                 last_err = e
                 print(f"[OCR] Không khởi tạo được lang={lang}: {e}")
         raise RuntimeError(f"Không khởi tạo được PaddleOCR: {last_err}")
@@ -86,7 +86,7 @@ class PaddleEngine:
             if out is None:
                 out = dpr.get("rot_img")
             return np.asarray(out) if out is not None else None
-        except Exception:  # noqa: BLE001
+        except Exception:
             return None
 
     def recognize_crop(self, img):
@@ -95,7 +95,7 @@ class PaddleEngine:
             return []
         try:
             results = self.ocr.predict(img, use_doc_orientation_classify=False, use_doc_unwarping=False)
-        except Exception:  # noqa: BLE001  (bản PaddleOCR không nhận tham số này)
+        except Exception:
             results = self.ocr.predict(img)
         items = []
         for res in results:
@@ -114,7 +114,7 @@ class PaddleEngine:
 
     def recognize(self, img):
         items = []
-        self.last_img = img   # ảnh mà toạ độ các ô chữ tương ứng (bước đọc lại dòng ngày cần)
+        self.last_img = img
         if self.major >= 3:
             for res in self.ocr.predict(img):
                 data = res if isinstance(res, dict) else res.json.get("res", {})
@@ -137,7 +137,7 @@ class PaddleEngine:
         return items
 
 
-# ---------------------------------------------------------------- Tesseract (dự phòng)
+
 class TesseractEngine:
     """Engine dự phòng, dùng khi chưa cài được PaddleOCR (OCR_ENGINE=tesseract)."""
 
@@ -177,7 +177,7 @@ class TesseractEngine:
         return items
 
 
-# ---------------------------------------------------------------- Đọc lại dòng ngày
+
 def _date_crop_variants(crop):
     """Tạo vài phiên bản của mảnh ảnh dòng ngày để thử đọc lại.
     Chữ số in mờ thường lộ ra sau khi phóng to và tăng tương phản."""
@@ -189,16 +189,16 @@ def _date_crop_variants(crop):
     def to_bgr(g):
         return cv2.cvtColor(g, cv2.COLOR_GRAY2BGR)
 
-    out = [to_bgr(gray)]                                                   # 1) chỉ phóng to
+    out = [to_bgr(gray)]
     clahe = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(8, 8))
-    out.append(to_bgr(clahe.apply(gray)))                                  # 2) tăng tương phản cục bộ
+    out.append(to_bgr(clahe.apply(gray)))
     bg = cv2.morphologyEx(gray, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25)))
-    norm = cv2.divide(gray, bg, scale=255)                                 # bỏ nền/bóng đổ
+    norm = cv2.divide(gray, bg, scale=255)
     lut = np.array([255.0 * (i / 255.0) ** 3 for i in range(256)], dtype=np.uint8)
-    out.append(to_bgr(cv2.LUT(norm, lut)))                                 # 3) làm đậm nét mờ
+    out.append(to_bgr(cv2.LUT(norm, lut)))
     thr = cv2.adaptiveThreshold(gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY, 31, 12)
-    out.append(to_bgr(thr))                                                # 4) nhị phân hóa thích nghi
-    # 5) xóa các chấm dẫn "......" (mảnh nhỏ) để chỉ còn chữ/số, vì dãy chấm dài dễ làm bộ nhận dạng bỏ sót số nhạt
+    out.append(to_bgr(thr))
+
     dark = cv2.LUT(norm, lut)
     ink = (dark < 200).astype(np.uint8)
     n, labels, stats, _ = cv2.connectedComponentsWithStats(ink, connectivity=8)
@@ -207,7 +207,7 @@ def _date_crop_variants(crop):
     for i in range(1, n):
         w_i, h_i = stats[i, cv2.CC_STAT_WIDTH], stats[i, cv2.CC_STAT_HEIGHT]
         if w_i < small and h_i < small:
-            continue                                                       # chấm/nhiễu nhỏ -> bỏ
+            continue
         clean[labels == i] = 0
     out.append(to_bgr(clean))
     return out, scale
@@ -223,22 +223,22 @@ def refine_date_line(engine, items):
     if img is None or not hasattr(engine, "recognize_crop"):
         return items
 
-    import extractor  # import muộn để tránh phụ thuộc vòng khi nạp module
+    import extractor
 
     if any(extractor.find_date([it.text]) for it in items):
-        return items                                   # đã có ngày hợp lệ
+        return items
     import re
 
     def looks_like_date_line(text):
         f = extractor.fold(text)
         if "thang" in f:
             return True
-        # OCR có thể đọc sai chữ "tháng" (vd "háng", "tháa") nhưng vẫn còn "ngày 03 ..." kèm dãy chấm dẫn
+
         return bool(re.search(r"ng[a-z]y[\W_]*\d", f) and re.search(r"\.{3,}", text))
 
     cands = [it for it in items if looks_like_date_line(it.text)]
     if not cands:
-        return items                                   # không có dòng kiểu "ngày ... tháng ... năm ..." để đọc lại
+        return items
     target = next((it for it in cands if "ngay" in extractor.fold(it.text)), cands[0])
 
     xs = [p[0] for p in target.box]
@@ -258,13 +258,13 @@ def refine_date_line(engine, items):
     debug = bool(os.environ.get("OCR_DEBUG_DATE"))
     for k, var in enumerate(variants, 1):
         new = engine.recognize_crop(var)
-        if debug:   # đặt biến môi trường OCR_DEBUG_DATE=1 để lưu ảnh và in ra những gì từng cách đọc được
+        if debug:
             dbg_dir = Path(__file__).resolve().parent / "evaluation"
             dbg_dir.mkdir(exist_ok=True)
             cv2.imencode(".png", var)[1].tofile(str(dbg_dir / f"date_debug_{k}.png"))
             print(f"[OCR-debug] cách {k}: " + " | ".join(f"{it.text!r} ({it.score:.2f})" for it in new))
         keep = []
-        for it in new:   # chỉ giữ chữ nằm đúng dòng ngày, bỏ các dòng lân cận lọt vào mảnh cắt
+        for it in new:
             cy = y0 + (sum(p[1] for p in it.box) / len(it.box)) / scale
             if abs(cy - target_cy) <= 0.75 * max(line_h, 10):
                 keep.append(it)
@@ -278,10 +278,10 @@ def refine_date_line(engine, items):
     return items
 
 
-# ---------------------------------------------------------------- API chính
+
 _engine = None
-_engine_lock = threading.Lock()   # tránh khởi tạo trùng
-_run_lock = threading.Lock()      # PaddleOCR không nên chạy song song nhiều luồng
+_engine_lock = threading.Lock()
+_run_lock = threading.Lock()
 
 
 def get_engine():
@@ -303,6 +303,6 @@ def run_ocr(image_path):
         items = engine.recognize(img)
         try:
             items = refine_date_line(engine, items)
-        except Exception as e:  # noqa: BLE001  (lỗi ở bước phụ không được làm hỏng kết quả chính)
+        except Exception as e:
             print(f"[OCR] bỏ qua bước đọc lại dòng ngày: {e}")
         return items

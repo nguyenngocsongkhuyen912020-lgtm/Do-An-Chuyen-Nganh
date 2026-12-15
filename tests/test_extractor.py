@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -75,14 +75,14 @@ def test_qty_and_amount_only_with_vat():
     r = extract_from_lines(lines)
     assert [i["name"] for i in r["items"]] == ["Trà đào cam sả", "Bạc xỉu"]
     assert r["items"][0]["unit_price"] == 45000
-    assert r["total"] == 135000          # ưu tiên "Tổng thanh toán"
-    assert any("khác" in w for w in r["warnings"])  # VAT làm lệch tổng dòng -> cảnh báo
+    assert r["total"] == 135000
+    assert any("khác" in w for w in r["warnings"])
 
 
 def test_currency_suffix_and_mismatch_flag():
     lines = ["TẠP HÓA BA LÊ", "Bút bi Thiên Long 3 5.000đ 20.000đ", "Tổng cộng 20.000đ"]
     r = extract_from_lines(lines)
-    assert r["items"][0]["needs_review"] is True   # 3 x 5.000 != 20.000
+    assert r["items"][0]["needs_review"] is True
     assert r["total"] == 20000
 
 
@@ -111,7 +111,7 @@ def test_no_diacritics_and_ocr_noise():
     ]
     r = extract_from_lines(lines)
     assert r["store_name"] == "SIEU THI MINI HAI CHAU"
-    assert len(r["items"]) == 2          # không lẫn dòng điện thoại / tổng cộng
+    assert len(r["items"]) == 2
     assert r["total"] == 76000
     assert r["warnings"] == []
 

@@ -7,8 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M7 5h10v14l-2.5-1.6L12 19l-2.5-1.6L7 19z' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <style>
-    /* Khu vực tên người dùng + nút Đăng xuất (thêm cùng với chức năng đăng nhập) */
-    .userbox { display: flex; align-items: center; gap: 10px; margin-left: 12px; white-space: nowrap; }
+.userbox { display: flex; align-items: center; gap: 10px; margin-left: 12px; white-space: nowrap; }
     .userbox .uname { font-size: 14px; font-weight: 600; color: #475569; }
     .userbox a.logout {
       display: inline-flex; align-items: center; padding: 7px 12px; font-size: 14px; font-weight: 600;
@@ -52,7 +51,7 @@
   </header>
 
   <main>
-    <!-- ======================= TAB 1: TRÍCH XUẤT ======================= -->
+   
     <section id="tab-extract" class="tabpane active">
       <div class="grid2">
         <!-- Cột trái: ảnh -->
@@ -81,7 +80,6 @@
           <div id="meta" class="meta" hidden></div>
         </div>
 
-        <!-- Cột phải: kết quả -->
         <div class="card">
           <div class="card-head">
             <h2><span class="step">2</span>Kết quả trích xuất</h2>
@@ -131,7 +129,7 @@
       </div>
     </section>
 
-    <!-- ======================= TAB 2: LỊCH SỬ ======================= -->
+    
     <section id="tab-history" class="tabpane">
       <div class="stats">
         <div class="stat"><span>Số hóa đơn</span><b id="stCount">0</b></div>
