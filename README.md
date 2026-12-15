@@ -140,45 +140,45 @@ Xóa một hóa đơn sẽ xóa theo các dòng sản phẩm của nó. Mật kh
 
 ```
 hoadon-ocr/
-├── app.py                    # Backend Flask: trang web, đăng nhập, các API, xuất Excel
-├── ocr_engine.py             # Đọc ảnh, tiền xử lý, gọi PaddleOCR, đọc lại dòng ngày
-├── extractor.py              # Trích xuất các trường từ kết quả OCR
-├── database.py               # Truy cập SQLite (users, invoices, invoice_items)
-├── config.py                 # Cấu hình: cổng, ngôn ngữ OCR, giới hạn ảnh, đường dẫn
-├── requirements.txt          # Danh sách thư viện cần cài
-├── run.bat                   # Chạy nhanh trên Windows
-├── run.sh                    # Chạy nhanh trên macOS / Linux
+├── app.py                    
+├── ocr_engine.py             
+├── extractor.py              
+├── database.py               
+├── config.py                 
+├── requirements.txt          
+├── run.bat                   
+├── run.sh                    
 ├── README.md
-├── .gitignore                # [xác nhận còn tệp này]
+├── .gitignore                
 ├── templates/
-│   ├── index.html            # Trang chính: tab Trích xuất hóa đơn và Lịch sử hóa đơn
-│   ├── login.html            # Trang đăng nhập
-│   └── register.html         # Trang đăng ký
+│   ├── index.html            
+│   ├── login.html            
+│   └── register.html         
 ├── static/
-│   ├── style.css             # Giao diện
-│   └── app.js                # Xử lý phía trình duyệt (JavaScript thuần)
+│   ├── style.css            
+│   └── app.js                
 ├── tools/
-│   ├── evaluate.py           # Chấm độ chính xác, ghi ra evaluation/report*.csv
-│   ├── make_ground_truth.py  # Tạo tệp đáp án điền sẵn để chỉnh tay
-│   ├── show_errors.py        # In văn bản OCR thô của một ảnh để tìm lỗi
-│   └── make_samples.py       # Vẽ ảnh hóa đơn mẫu để chạy test
+│   ├── evaluate.py           
+│   ├── make_ground_truth.py  
+│   ├── show_errors.py       
+│   └── make_samples.py      
 ├── tests/
-│   ├── test_api.py           # 20 ca kiểm thử: đăng nhập, API, tách dữ liệu theo người dùng
-│   └── [các tệp test khác, nếu có]
+│   ├── test_api.py           
+│   └── test_extractor.py
 ├── evaluation/
-│   ├── ground_truth.json     # Đáp án mẫu
+│   ├── ground_truth.json    
 │   ├── [các tệp đáp án thật ground_truth_*.json]
 │   └── [các tệp kết quả report_*.csv]
 ├── sample_invoices/
-│   ├── mau1_sieu_thi.png     # Ảnh mẫu tổng hợp, dùng cho test và demo
+│   ├── mau1_sieu_thi.png     
 │   └── [3 ảnh mẫu còn lại]
 ├── [thư mục ảnh hóa đơn thật dùng để đánh giá]
-├── data/                     # Tự tạo khi chạy, không đưa lên git
-│   ├── invoices.db           # Cơ sở dữ liệu SQLite
-│   └── secret_key.txt        # Khóa ký cookie đăng nhập
-├── uploads/                  # Ảnh đã tải lên, tự tạo khi chạy [xác nhận đường dẫn trong config.py]
+├── data/                     
+│   ├── invoices.db           
+│   └── secret_key.txt       
+├── uploads/                  
 └── docs/
-    └── images/               # extract.png, history.png, login.png, register.png
+    └── images/              
 ```
 
 Ảnh hóa đơn đã tải lên được lưu vào thư mục đặt trong `config.py` và tự tạo khi chạy. Ảnh tải lên mà không được lưu thành hóa đơn sẽ bị dọn khi khởi động nếu quá 24 giờ.
@@ -215,7 +215,7 @@ Số liệu đo trên 24 ảnh hóa đơn thật, chia thành 18 ảnh phát tri
 
 Trên tập để dành, tên cửa hàng đúng 1/1 (chỉ một ảnh có in tên). Điểm sản phẩm trên tập để dành thấp hơn tập phát triển, nên con số 93,3% không nên coi là chất lượng chung. Ảnh trong `sample_invoices/` là ảnh tổng hợp, sạch, độ chính xác trên chúng không đại diện cho hóa đơn thật.
 
-## Hạn chế đã biết
+## Hạn chế 
 
 Mô hình nhận dạng tiếng Việt đôi khi bỏ mất dấu thanh, dấu mũ, làm tên sản phẩm lệch so với hóa đơn.
 

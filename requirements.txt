@@ -1,11 +1,6 @@
-# ---- Bắt buộc ----
 flask>=3.0
 openpyxl>=3.1
 pillow>=10.0
 numpy
-paddlepaddle>=3.0,<4      # nền tảng AI của PaddleOCR (bản CPU)
-paddleocr>=3.0,<4         # thư viện OCR (tự kéo theo opencv)
-
-# ---- Tùy chọn: chỉ cần nếu muốn dùng engine dự phòng OCR_ENGINE=tesseract ----
-# pytesseract
-# opencv-python
+paddlepaddle>=3.0,<4      
+paddleocr>=3.0,<4         
