@@ -29,7 +29,7 @@ Hóa đơn đã lưu có thể xem lại, sửa, xóa, tìm theo tên cửa hàn
 | Thành phần | Công nghệ |
 |---|---|
 | OCR | PaddleOCR 3.7.0 trên PaddlePaddle 3.3.1, mô hình nhận dạng PP-OCRv6_medium_rec, ngôn ngữ tiếng Việt (mô hình có sẵn, không huấn luyện lại) |
-| Xử lý ảnh | OpenCV (đổi kích thước, bù góc nghiêng) |
+| Xử lý ảnh | OpenCV (đổi kích thước ảnh) |
 | Trích xuất trường thông tin | Luật và biểu thức chính quy, trong `extractor.py` |
 | Backend | Python, Flask |
 | Cơ sở dữ liệu | SQLite, không cần cài máy chủ riêng |
@@ -70,11 +70,12 @@ Các tham số chính nằm trong `config.py`. Một số tham số đọc từ 
 
 | Biến | Tác dụng |
 |---|---|
-| `PORT` | Đổi cổng chạy web nếu cổng 5000 đã bị chiếm |
+| `HOST`, `PORT` | Địa chỉ và cổng chạy web, mặc định `127.0.0.1` và `5000`. Đổi cổng nếu 5000 đã bị chiếm |
 | `SECRET_KEY` | Khóa ký cookie đăng nhập. Nếu không đặt, hệ thống tự sinh một lần và lưu ở `data/secret_key.txt` |
 | `OCR_LANG` | Ngôn ngữ OCR. Đặt `latin` nếu báo lỗi ngôn ngữ |
-| `OCR_RETRY_DATE` | Bật hoặc tắt bước đọc lại riêng dòng ngày |
 | `OCR_DEBUG_DATE` | Đặt `1` để in thông tin gỡ lỗi của bước đọc lại dòng ngày |
+
+Bước đọc lại dòng ngày mặc định bật. Muốn tắt, thêm dòng `OCR_RETRY_DATE = False` vào `config.py`.
 
 ## Hướng dẫn sử dụng
 
@@ -92,7 +93,7 @@ Các tham số chính nằm trong `config.py`. Một số tham số đọc từ 
 Ảnh hóa đơn
   -> Tiền xử lý (OpenCV)
   -> PaddleOCR (phát hiện và nhận dạng chữ)
-  -> Gom các ô chữ thành từng hàng theo tọa độ
+  -> Gom các ô chữ thành từng hàng theo tọa độ (có bù độ nghiêng của ảnh)
   -> Trích xuất trường (extractor.py)
   -> Người dùng kiểm tra, sửa
   -> Lưu SQLite
@@ -103,10 +104,10 @@ Các tham số chính nằm trong `config.py`. Một số tham số đọc từ 
 
 | Trường | Phương pháp |
 |---|---|
-| Tên cửa hàng | Chấm điểm các dòng ở phần đầu và phần cuối hóa đơn: loại dòng địa chỉ, số điện thoại, ngày; ưu tiên dòng có từ khóa cửa hàng, chữ in hoa. Để trống nếu hóa đơn không in tên |
+| Tên cửa hàng | Chấm điểm các dòng trong 8 dòng đầu và các dòng nằm ngay trên dòng "Địa chỉ": loại dòng có từ như hóa đơn, địa chỉ, số điện thoại, ngày, giờ; ưu tiên dòng gần đầu, ngay trên địa chỉ, có từ khóa cửa hàng (cửa hàng, siêu thị, cafe, nhà thuốc...) hoặc chữ in hoa. Để trống nếu hóa đơn không in tên |
 | Ngày lập | Biểu thức chính quy cho các dạng `dd/mm/yyyy`, `dd-mm-yy`, `yyyy-mm-dd`, "ngày .. tháng .. năm ..", rồi kiểm tra ngày hợp lệ. Nếu dòng ngày thiếu số (thường do chấm dẫn), cắt riêng dòng đó, làm sạch rồi cho OCR chạy lần hai |
-| Sản phẩm | Lấy vùng giữa dòng tiêu đề cột và dòng tổng. Mỗi hàng tách thành tên, số lượng, đơn giá, thành tiền. Hỗ trợ cả kiểu hai dòng (tên một dòng, "2 x 25.000 50.000" ở dòng dưới) |
-| Tổng tiền | Ưu tiên theo thứ tự: dòng "sau giảm giá" nếu có, "Tổng thanh toán", "Tổng cộng", "Thành tiền". Bỏ qua "Tiền khách đưa" và "Tiền thừa". Nếu không tìm thấy thì lấy số lớn nhất |
+| Sản phẩm | Lấy vùng giữa dòng tiêu đề cột và dòng tổng. Mỗi hàng tách thành tên, số lượng, đơn giá, thành tiền, thử hai thứ tự cột và chọn thứ tự thỏa số lượng nhân đơn giá bằng thành tiền (sai số 2%). Hỗ trợ tên bị xuống dòng và kiểu hai dòng (tên một dòng, "2 x 25.000 50.000" ở dòng dưới). Thành tiền phải từ 500 đồng, nên dòng hàng tặng 0 đồng không được nhận |
+| Tổng tiền | Ba mức ưu tiên: (1) tổng thanh toán, phải thanh toán, các dòng "sau giảm giá"; (2) tổng cộng, tổng tiền; (3) thành tiền, tạm tính. Lấy dòng thấp nhất của mức đầu tiên có kết quả, bỏ qua "Tiền khách đưa" và "Tiền thừa". Nếu không có thì lấy số lớn nhất kèm cảnh báo |
 | Kiểm tra chéo | Số lượng nhân đơn giá có bằng thành tiền không, tổng các dòng có bằng tổng tiền không. Nếu lệch thì cảnh báo người dùng |
 
 Từ khóa được so khớp trên văn bản đã bỏ dấu, nên khi OCR đọc mất dấu tiếng Việt (ví dụ "Téng cong") hệ thống vẫn nhận ra dòng tổng tiền.
@@ -140,45 +141,46 @@ Xóa một hóa đơn sẽ xóa theo các dòng sản phẩm của nó. Mật kh
 
 ```
 hoadon-ocr/
-├── app.py                    
-├── ocr_engine.py             
-├── extractor.py              
-├── database.py               
-├── config.py                 
-├── requirements.txt          
-├── run.bat                   
-├── run.sh                    
+├── app.py
+├── ocr_engine.py
+├── extractor.py
+├── database.py
+├── config.py
+├── make_ground_truth.py
+├── requirements.txt
+├── run.bat
+├── run.sh
 ├── README.md
-├── .gitignore                
+├── .gitignore
 ├── templates/
-│   ├── index.html            
-│   ├── login.html            
-│   └── register.html         
+│   ├── index.html
+│   ├── login.html
+│   └── register.html
 ├── static/
-│   ├── style.css            
-│   └── app.js                
+│   ├── style.css
+│   └── app.js
 ├── tools/
-│   ├── evaluate.py           
-│   ├── make_ground_truth.py  
-│   ├── show_errors.py       
-│   └── make_samples.py      
+│   ├── evaluate.py
+│   ├── show_errors.py
+│   ├── dump_ocr_raw.py
+│   └── make_samples.py
 ├── tests/
-│   ├── test_api.py           
+│   ├── test_api.py
 │   └── test_extractor.py
 ├── evaluation/
-│   ├── ground_truth.json    
-│   ├── [các tệp đáp án thật ground_truth_*.json]
-│   └── [các tệp kết quả report_*.csv]
+│   ├── ground_truth.json
+│   ├── ground_truth_real.json
+│   ├── ground_truth_batch2.json
+│   ├── ground_truth_holdout.json
+│   └── report_*.csv
+├── real_invoices/
+├── real_batch2/
+├── real_holdout/
 ├── sample_invoices/
-│   ├── mau1_sieu_thi.png     
-│   └── [3 ảnh mẫu còn lại]
-├── [thư mục ảnh hóa đơn thật dùng để đánh giá]
-├── data/                     
-│   ├── invoices.db           
-│   └── secret_key.txt       
-├── uploads/                  
+├── data/
+├── uploads/
 └── docs/
-    └── images/              
+    └── images/
 ```
 
 Ảnh hóa đơn đã tải lên được lưu vào thư mục đặt trong `config.py` và tự tạo khi chạy. Ảnh tải lên mà không được lưu thành hóa đơn sẽ bị dọn khi khởi động nếu quá 24 giờ.
@@ -192,20 +194,20 @@ pip install pytest
 python -m pytest tests -q
 ```
 
-Bộ test có 20 ca, đều đạt: đăng ký và đăng nhập, mật khẩu được băm, dữ liệu của người dùng này không lộ sang người dùng khác, và các API hóa đơn.
+Bộ test có 20 ca, đều đạt. `tests/test_api.py` (8 ca) kiểm tra các API hóa đơn, đăng ký và đăng nhập, mật khẩu được băm, và dữ liệu của người dùng này không lộ sang người dùng khác, dùng OCR giả lập nên không cần cài PaddleOCR. `tests/test_extractor.py` (12 ca) kiểm tra logic trích xuất: số tiền, ngày, sản phẩm một dòng và hai dòng, văn bản không dấu và nhiễu OCR.
 
 ### Đánh giá độ chính xác
 
 1. Gom ảnh hóa đơn thật vào một thư mục.
-2. Tạo đáp án bằng `tools/make_ground_truth.py` rồi đối chiếu từng ô với ảnh gốc và sửa tay. Mẫu nằm ở `evaluation/ground_truth.json`.
+2. Gõ đáp án vào tệp Excel mẫu, rồi chạy `python make_ground_truth.py <tệp Excel> --images <thư mục ảnh> --out evaluation/<tên>.json` để đổi sang JSON và kiểm tra lỗi gõ. Mẫu định dạng nằm ở `evaluation/ground_truth.json`.
 3. Chạy `python tools/evaluate.py --images <thư mục ảnh> --truth <tệp đáp án>`.
 4. Khi một ảnh sai, dùng `tools/show_errors.py` để xem văn bản OCR thô và tìm nguyên nhân.
 
-Quy ước chấm: tổng tiền lấy theo số in trên hóa đơn; ảnh không in tên cửa hàng thì bỏ qua tiêu chí tên cửa hàng.
+Quy ước chấm: một sản phẩm của đáp án được tính đúng khi có sản phẩm hệ thống trả về với tên giống từ 0,7 trở lên (so sau khi bỏ dấu) và thành tiền bằng nhau; tên cửa hàng đúng khi độ giống từ 0,8 trở lên; ngày và tổng tiền phải trùng tuyệt đối. Tổng tiền lấy theo số in trên hóa đơn; ảnh không in tên cửa hàng thì bỏ qua tiêu chí tên cửa hàng.
 
 ### Kết quả đánh giá
 
-Số liệu đo trên 24 ảnh hóa đơn thật, chia thành 18 ảnh phát triển (dùng để tìm và sửa lỗi) và 6 ảnh để dành, chỉ chấm một lần sau khi đã khóa code.
+Số liệu đo trên 24 ảnh hóa đơn thật, chia thành 18 ảnh phát triển (dùng để tìm và sửa lỗi) và 6 ảnh để dành, chỉ chấm sau khi đã khóa code.
 
 | Tập | Ngày lập | Tổng tiền | Sản phẩm, recall | Sản phẩm, precision |
 |---|---|---|---|---|
@@ -215,7 +217,7 @@ Số liệu đo trên 24 ảnh hóa đơn thật, chia thành 18 ảnh phát tri
 
 Trên tập để dành, tên cửa hàng đúng 1/1 (chỉ một ảnh có in tên). Điểm sản phẩm trên tập để dành thấp hơn tập phát triển, nên con số 93,3% không nên coi là chất lượng chung. Ảnh trong `sample_invoices/` là ảnh tổng hợp, sạch, độ chính xác trên chúng không đại diện cho hóa đơn thật.
 
-## Hạn chế 
+## Hạn chế đã biết
 
 Mô hình nhận dạng tiếng Việt đôi khi bỏ mất dấu thanh, dấu mũ, làm tên sản phẩm lệch so với hóa đơn.
 
